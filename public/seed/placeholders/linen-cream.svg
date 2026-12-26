@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><rect width="600" height="800" fill="#ece8df"/><path d="M180 110 H420 L470 700 H340 L300 300 L260 700 H130 Z" fill="#e8dfcc"/>
+  <rect x="180" y="110" width="240" height="34" fill="#beb7a7"/>
+  <path d="M300 144 V300" stroke="#beb7a7" stroke-width="4"/>
+  <path d="M200 150 Q230 200 262 152 M400 150 Q370 200 338 152" stroke="#beb7a7" stroke-width="4" fill="none"/>
+  
+  <text x="300" y="776" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="18" letter-spacing="4" fill="#9a958b">ILLUSTRATION</text></svg>
