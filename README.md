@@ -119,6 +119,7 @@ Generation enumerates top × bottom × shoes (trimmed to a budget for big wardro
 
 * **Local mode has no login**; it trusts whoever can reach the server. Use Supabase mode for anything reachable from the internet.
 * **Supabase mode has been run against one live project with one account.** Isolation between two real accounts hasn't been tested yet. Row-level security is in place, and requests for other users' IDs or photo paths return 404.
+* In Supabase mode, a deleted photo can keep loading for its owner for up to an hour, because Supabase's download cache holds files for an hour by default. The file itself is removed right away, and other users never get it.
 * Supabase mode does multi-step writes (outfit + pieces, wear event + items) as separate requests with manual rollback, not a single transaction.
 * No password-reset or social sign-in screens yet; manage users in the Supabase dashboard.
 * The JSON store keeps the whole DB in memory and rewrites the file on each change — fine for hundreds of items, not for thousands of users.
@@ -173,3 +174,5 @@ Label any AI output as AI in the UI, and keep keys server-side.
 Photo upload (valid + invalid file), bulk upload → review queue, item create/edit/validation errors, crop/zoom export, outfit build → suggest around a locked item → shuffle → save → edit, duplicate, delete, wear logging & undo (wear counts), Dress Me (saved/new mix, unavailable items excluded), gap analysis + wishlist, ownership/slot/path-traversal guards, light/dark mode, 375 px mobile and desktop layouts, production build.
 
 Supabase mode, on a live project (2026-12-26): sign-up and sign-in; first-run sample setup (31 items, 6 outfits); photo upload to private Storage and display through `/api/images`; item create and delete (deleting an item removes its photo from Storage); outfit save and delete; logging a wear for an outfit and undoing it (wear counts 0 → 1 → 0, using the `adjust_wear_count` function); requests for other users' item IDs and photo paths return 404; no server errors.
+
+Deployed on Vercel (2026-12-26): signed-out visitors are sent to sign-in and data requests get 401; the home-screen manifest and icons load before sign-in; signed in, wardrobe, outfits, analytics and Dress Me load; a 9 MB photo is shrunk to 1.2 MB in the browser and uploads in about 3 s.
